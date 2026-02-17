@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title> 
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body> 
+     <nav class="navbar bg-body-tertiary">
+  <div class="container-fluid">
+        <img src="https://res.cloudinary.com/dkcsudrqb/image/upload/v1771166034/Gemini_Generated_Image_pemulfpemulfpemu_djfcgk.png" alt="Logo" width="150" height="70" class="d-inline-block align-text-top">
+    
+  </div>
+</nav>
+    
+     <div class="row justify-content-center mt-5" >
+        <div class="mb-3 col-md-8"> 
+    <form method="POST" action="/editdata/<%= alldata._id %>?_method=PUT" style="margin-left: 10px;" class="needs-validation" novalidate enctype="multipart/form-data"> <!-- enctype allows the photos and pdf -->
+        <div  class="mb-3">
+        <label for="title" class="form-label">Oil Name</label>
+        <input type="text" name="listing[oilname]" value="<%= alldata.oilname %>" class="form-control" required>
+        <div class="valid-feedback">Title looks good!</div>
+        </div>
+          
+               <div class="mb-3">
+                <img src="<%= alldata.image.url %>" />
+              </div>
+
+         <div class="mb-3">
+        <label for="image" class="form-label">Insert the New Image </label>
+         <input type="file" name="listing[image]"  class="form-control"> 
+         <div class="invalid-feedback">Please insert the image </div>
+         </div>
+        
+        <div class="mb-3">
+           <label for="price" class="form-label">Enter the price</label> 
+         <input type="number" name="listing[price]"  value="<%= alldata.price %>" class="form-control" required> 
+         <div class="invalid-feedback">Please enter valid price</div>
+         </div>
+         
+         <div>  
+            <button class="btn btn-dark">Add</button>
+         </div>
+       
+    </form>  
+    </div>
+    </div>
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+     <script>
+(() => {
+  'use strict'
+  const forms = document.querySelectorAll('.needs-validation')
+  Array.from(forms).forEach(form => {
+    form.addEventListener('submit', event => {
+      if (!form.checkValidity()) {
+        event.preventDefault()
+        event.stopPropagation()
+      }
+      form.classList.add('was-validated')
+    }, false)
+  })
+})()
+</script>
+
+</body>
+</html>

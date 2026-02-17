@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Om Bazar</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+/* ===== Body Background ===== */
+body{
+  background: linear-gradient(to right, #f8f9fa, #eef2f3);
+}
+
+/* ===== Navbar Styling ===== */
+.navbar{
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* ===== Search Box ===== */
+.search-box{
+  border-radius: 25px;
+  padding: 8px 15px;
+  border: 1px solid #ccc;
+  transition: 0.3s;
+}
+
+.search-box:focus{
+  outline: none;
+  border-color: #ff9800;
+  box-shadow: 0 0 5px rgba(255,152,0,0.5);
+}
+
+/* ===== Heading Style ===== */
+.main-heading{
+  font-weight: 700;
+  position: relative;
+  display: inline-block;
+}
+
+.main-heading::after{
+  content: "";
+  display: block;
+  width: 60%;
+  height: 4px;
+  background: #ff9800;
+  margin: 8px auto 0;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+.main-heading:hover::after{
+  width: 100%;
+}
+
+/* ===== Card Styling ===== */
+.product-card{
+  border-radius: 15px;
+  overflow: hidden;
+  transition: 0.3s;
+  background: white;
+}
+
+.product-card:hover{
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* ===== Image Styling ===== */
+.image-container{
+  height: 220px;
+  overflow: hidden;
+}
+
+.image-container img{
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: 0.4s;
+}
+
+.product-card:hover img{
+  transform: scale(1.08);
+}
+
+/* ===== Price Styling ===== */
+.price{
+  color: #198754;   /* Bootstrap green */
+  font-weight: 800;
+  font-size: 1.5rem;   /* Slightly bigger */
+}
+
+
+/* ===== Fade Animation ===== */
+.fade-in{
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 0.6s ease-in-out;
+}
+
+.fade-in.show{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.oil-name{
+  font-size: 1.6rem;   /* bigger title */
+  font-weight: 700;
+  color: #212529;      /* dark professional color */
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar bg-white">
+  <div class="container-fluid">
+
+    <img src="https://res.cloudinary.com/dkcsudrqb/image/upload/v1771180663/Gemini_Generated_Image_jfob5cjfob5cjfob_vqvwzz.png"
+         alt="Logo" height="80" width="800px">
+
+    <div class="d-flex gap-2">
+
+      <!-- SEARCH BAR -->
+      <input type="text" id="searchInput"
+             class="search-box"
+             placeholder="Search oil name...">
+
+      <!-- SETTINGS BUTTON -->
+      <form method="get" action="/login">
+  <button type="submit" class="btn btn-light rounded-circle">
+    <i class="bi bi-gear-fill fs-5"></i>
+  </button>
+</form>
+
+    </div>
+
+  </div>
+</nav>
+
+
+<div class="container mt-5">
+
+  <div class="text-center mb-5">
+    <h1 class="main-heading display-5">
+      🛢️ All Oil Rates
+    </h1> 
+    <p class="fw-bold text-success mt-2">
+        <i class="bi bi-telephone-fill"></i>
+           Contact: +91 7218145808 (Omkar patil)
+       </p>
+  </div>
+
+  <div class="row" id="oilContainer">
+
+    <% for(let oil of alloildata){ %>
+
+      <div class="col-6 col-lg-3 mb-4 fade-in oil-card">
+
+        <div class="product-card text-center p-3">
+
+          <h5 class="fw-bold oil-name">
+            <%= oil.oilname %>
+          </h5>
+
+          <div class="image-container">
+            <img src="<%= oil.image.url %>">
+          </div>
+
+          <h5 class="price mt-3">
+            ₹ <%= oil.price %>
+          </h5>
+
+        </div>
+
+      </div>
+
+    <% } %>
+
+  </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+/* ===== Fade-in animation ===== */
+
+const faders = document.querySelectorAll('.fade-in');
+
+const appearOptions = {
+  threshold: 0.2
+};
+
+const appearOnScroll = new IntersectionObserver(function(entries, observer){
+  entries.forEach(entry => {
+    if(!entry.isIntersecting){
+      return;
+    } else {
+      entry.target.classList.add('show');
+      observer.unobserve(entry.target);
+    }
+  });
+}, appearOptions);
+
+faders.forEach(fader => {
+  appearOnScroll.observe(fader);
+});
+
+
+/* ===== SEARCH FUNCTION ===== */
+
+const searchInput = document.getElementById("searchInput");
+
+searchInput.addEventListener("keyup", function(){
+
+  const value = this.value.toLowerCase();
+
+  const cards = document.querySelectorAll(".oil-card");
+
+  cards.forEach(card => {
+
+    const name = card.querySelector(".oil-name").innerText.toLowerCase();
+
+    if(name.includes(value)){
+      card.style.display = "block";
+    }
+    else{
+      card.style.display = "none";
+    }
+
+  });
+
+});
+
+</script>
+
+</body>
+</html>

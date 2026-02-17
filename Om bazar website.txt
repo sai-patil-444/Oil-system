@@ -1,0 +1,10 @@
+Om bazar website 
+
+mongodb atlas 
+
+username :- 1234saya123456_db_user 
+password :- jZkC2im0JXET7VvW 
+
+connection string :- mongodb+srv://1234saya123456_db_user:jZkC2im0JXET7VvW@cluster0.86720d4.mongodb.net/?appName=Cluster0 
+
+live link:- https://om-bazar-oil-price-system-1.onrender.com

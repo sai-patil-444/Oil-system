@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Om Bazar</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<style>
+
+/* Page background */
+body{
+    background: linear-gradient(to right, #f8f9fa, #eef2f7);
+}
+
+/* Navbar styling */
+.navbar{
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Card styling */
+.card{
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+/* Card hover effect */
+.card:hover{
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Image styling */
+.card img{
+    transition: transform 0.4s ease;
+}
+
+.card:hover img{
+    transform: scale(1.1);
+}
+
+/* Price styling */
+.card-text{
+    color: #198754;
+    font-size: 18px;
+}
+
+/* Buttons */
+.btn-success{
+    transition: 0.3s;
+}
+
+.btn-success:hover{
+    transform: scale(1.05);
+}
+
+.btn-danger:hover{
+    transform: scale(1.05);
+}
+
+/* Search box */
+#searchBox{
+    border-radius: 25px;
+    padding: 10px 20px;
+}
+
+/* Animation */
+.fade-in{
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 0.5s forwards;
+}
+
+@keyframes fadeIn{
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar bg-white px-3">
+
+<div class="container-fluid">
+
+<img src="https://res.cloudinary.com/dkcsudrqb/image/upload/v1771180663/Gemini_Generated_Image_jfob5cjfob5cjfob_vqvwzz.png"
+         alt="Logo" height="80" width="800px">
+
+<div class="d-flex align-items-center gap-3">
+
+<!-- Search -->
+<input type="text" id="searchBox" placeholder="Search oil..."
+class="form-control">
+
+<!-- Add Button -->
+<a href="/listings/new" class="btn btn-success">
+<i class="bi bi-plus-lg"></i>
+</a>
+
+<!-- Settings -->
+<div class="dropdown">
+
+<!-- <button class="btn btn-light rounded-circle"
+data-bs-toggle="dropdown">
+
+<i class="bi bi-gear-fill fs-5"></i>
+
+</button> -->
+
+<ul class="dropdown-menu dropdown-menu-end">
+
+<li>
+<a class="dropdown-item" href="/adminlistings">
+Manage Oils
+</a>
+</li>
+
+<li>
+<a class="dropdown-item text-danger" href="#">
+Logout
+</a>
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</nav>
+
+
+<!-- Cards -->
+<div class="container mt-4">
+
+<div class="row" id="cardContainer">
+
+<% for(let oil of alloildata){ %>
+
+<div class="col-6 col-md-4 col-lg-3 mb-4 fade-in">
+
+<div class="card h-100">
+
+<img src="<%= oil.image.url %>"
+class="card-img-top img-fluid"
+style="height:220px; object-fit:contain;">
+
+<div class="card-body text-center">
+
+<h5 class="card-title oilname">
+<%= oil.oilname %>
+</h5>
+
+<p class="card-text">
+₹ <%= oil.price %>
+</p>
+
+<a href="/listings/<%= oil._id %>/edit"
+class="btn btn-success btn-sm">
+Edit
+</a>
+
+<form class="d-inline"
+method="post"
+action="/delete/<%= oil._id %>?_method=DELETE">
+
+<button class="btn btn-danger btn-sm">
+Delete
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+<% } %>
+
+</div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<script>
+
+/* Search filter */
+
+const searchBox = document.getElementById("searchBox");
+
+searchBox.addEventListener("keyup", function(){
+
+const value = this.value.toLowerCase();
+
+const cards = document.querySelectorAll("#cardContainer .col-lg-3");
+
+cards.forEach(card => {
+
+const name = card.querySelector(".oilname").innerText.toLowerCase();
+
+if(name.includes(value)){
+card.style.display = "block";
+}
+else{
+card.style.display = "none";
+}
+
+});
+
+});
+
+
+/* Fade animation delay */
+
+document.querySelectorAll('.fade-in').forEach((el, index)=>{
+
+el.style.animationDelay = index * 0.1 + "s";
+
+});
+
+</script>
+
+</body>
+</html>
